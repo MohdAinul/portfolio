@@ -1,766 +1,659 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mohd Ainul — Full Stack Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mohd Ainul | Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Mohd Ainul is a MERN stack developer who builds and deploys web apps with React, Node.js, MongoDB and the Gemini API."
+    />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
-      :root[data-theme="dark"] {
-        --bg: #0c0c0c;
-        --bg2: #141414;
-        --bg3: #1a1a1a;
-        --border: rgba(255, 255, 255, 0.08);
-        --border2: rgba(255, 255, 255, 0.14);
-        --text: #f0ede8;
-        --text2: #888;
-        --text3: #555;
-        --accent: #e8d5b0;
-        --accent2: #c9a96e;
-        --pill-bg: #1e1e1e;
-        --card-bg: #111;
-        --nav-bg: rgba(12, 12, 12, 0.92);
-        --btn-bg: #f0ede8;
-        --btn-text: #0c0c0c;
-        --tag-bg: #1e1c18;
-        --tag-text: #c9a96e;
-        --input-bg: #111;
-        --toggle-bg: #1e1e1e;
+      :root {
+        --bg: #000;
+        --ink: #ededed;
+        --mute: #999;
+        --line: #262626;
+        --card: #0d0d0d;
+        --acc: #ededed;
+        --c0: #1c1c1c;
+        color-scheme: dark;
       }
       :root[data-theme="light"] {
-        --bg: #faf8f4;
-        --bg2: #f2ede6;
-        --bg3: #ede8e0;
-        --border: rgba(0, 0, 0, 0.08);
-        --border2: rgba(0, 0, 0, 0.14);
-        --text: #1a1a1a;
-        --text2: #666;
-        --text3: #aaa;
-        --accent: #8b6a2e;
-        --accent2: #c9a96e;
-        --pill-bg: #ede8e0;
-        --card-bg: #fff;
-        --nav-bg: rgba(250, 248, 244, 0.92);
-        --btn-bg: #1a1a1a;
-        --btn-text: #faf8f4;
-        --tag-bg: #f5ede0;
-        --tag-text: #8b6a2e;
-        --input-bg: #fff;
-        --toggle-bg: #ede8e0;
+        --bg: #f7f9fa;
+        --ink: #14202b;
+        --mute: #566575;
+        --line: #dce3e8;
+        --card: #fff;
+        --acc: #141414;
+        --c0: #e6ebee;
+        color-scheme: light;
       }
-
-      *,
-      *::before,
-      *::after {
-        margin: 0;
-        padding: 0;
+      * {
         box-sizing: border-box;
       }
-
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 32px;
       }
-
       body {
-        font-family: "DM Sans", sans-serif;
+        margin: 0;
         background: var(--bg);
-        color: var(--text);
-        transition:
-          background 0.3s,
-          color 0.3s;
-        min-height: 100vh;
+        color: var(--ink);
+        font:
+          15.5px/1.7 Inter,
+          system-ui,
+          sans-serif;
       }
-
-      /* NAV */
-      nav {
+      .w {
+        max-width: 1120px;
+        margin: auto;
+        padding: 0 32px;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 72px;
+      }
+      aside {
         position: sticky;
         top: 0;
-        z-index: 100;
-        background: var(--nav-bg);
-        backdrop-filter: blur(16px);
-        border-bottom: 1px solid var(--border);
-        padding: 0 2.5rem;
-        height: 60px;
+        height: 100vh;
+        overflow: auto;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        transition: background 0.3s;
+        flex-direction: column;
+        padding: 72px 0 32px;
       }
-      .nav-logo {
-        font-family: "Syne", sans-serif;
-        font-size: 17px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: var(--text);
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
       }
-      .nav-logo span {
-        color: var(--accent2);
+      a:hover {
+        color: var(--acc);
       }
-      .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-      }
-      .nav-links {
-        display: flex;
-        gap: 1.8rem;
-      }
-      .nav-links a {
-        font-size: 13px;
-        color: var(--text2);
-        text-decoration: none;
-        transition: color 0.2s;
-        font-weight: 400;
-      }
-      .nav-links a:hover {
-        color: var(--text);
-      }
-
-      /* TOGGLE */
-      .toggle-btn {
-        width: 52px;
-        height: 28px;
-        background: var(--toggle-bg);
-        border: 1px solid var(--border2);
-        border-radius: 20px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        padding: 3px;
-        transition: background 0.3s;
-        position: relative;
-      }
-      .toggle-thumb {
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        background: var(--accent2);
-        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 11px;
-      }
-      [data-theme="light"] .toggle-thumb {
-        transform: translateX(24px);
-      }
-
-      /* HERO */
-      .hero {
-        padding: 6rem 2.5rem 5rem;
-        max-width: 900px;
-        animation: fadeUp 0.7s ease both;
-      }
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(24px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      .hero-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 12px;
-        color: var(--accent2);
-        background: var(--tag-bg);
-        border: 1px solid var(--border2);
-        border-radius: 20px;
-        padding: 5px 14px;
-        margin-bottom: 1.8rem;
-        letter-spacing: 0.04em;
-      }
-      .dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #4caf7d;
-        animation: pulse 2s infinite;
-      }
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.3;
-        }
-      }
-      .hero h1 {
-        font-family: "Syne", sans-serif;
-        font-size: clamp(36px, 6vw, 58px);
-        font-weight: 700;
-        line-height: 1.1;
-        letter-spacing: -0.03em;
-        margin-bottom: 1.2rem;
-      }
-      .hero h1 .dim {
-        color: var(--text2);
-        font-weight: 400;
-      }
-      .hero p {
-        font-size: 16px;
-        color: var(--text2);
-        line-height: 1.75;
-        max-width: 500px;
-        margin-bottom: 2.2rem;
-      }
-      .btn-row {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .btn-primary {
-        background: var(--btn-bg);
-        color: var(--btn-text);
-        padding: 11px 26px;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 500;
-        border: none;
-        cursor: pointer;
-        font-family: "DM Sans", sans-serif;
-        transition:
-          opacity 0.2s,
-          transform 0.15s;
-        text-decoration: none;
-        display: inline-block;
-      }
-      .btn-primary:hover {
-        opacity: 0.88;
-        transform: translateY(-1px);
-      }
-      .btn-outline {
-        background: transparent;
-        color: var(--text);
-        padding: 11px 26px;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 500;
-        border: 1px solid var(--border2);
-        cursor: pointer;
-        font-family: "DM Sans", sans-serif;
-        transition:
-          border-color 0.2s,
-          transform 0.15s;
-        text-decoration: none;
-        display: inline-block;
-      }
-      .btn-outline:hover {
-        border-color: var(--text2);
-        transform: translateY(-1px);
-      }
-
-      /* SECTIONS */
-      .section {
-        padding: 4rem 2.5rem;
-        border-top: 1px solid var(--border);
-        animation: fadeUp 0.6s ease both;
-      }
-      .section-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 2rem;
-      }
-      .section-num {
-        font-size: 11px;
-        color: var(--text3);
-        font-family: "Syne", sans-serif;
-        letter-spacing: 0.06em;
-      }
-      .section-title {
-        font-family: "Syne", sans-serif;
-        font-size: 13px;
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+        margin: 0;
         font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--text2);
       }
-
-      /* SKILLS */
-      .skills-grid {
+      h1 {
+        font-size: 2.6rem;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin-bottom: 24px;
+      }
+      h3 {
+        font-size: 1.1rem;
+      }
+      header p,
+      .m,
+      ul {
+        color: var(--mute);
+      }
+      .role {
+        color: var(--acc);
+        margin-top: 8px;
+      }
+      nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 32px 0;
+        align-items: flex-start;
+      }
+      nav a {
+        text-decoration: none;
+        color: var(--mute);
+        border-left: 2px solid transparent;
+        padding-left: 12px;
+        transition: 0.2s;
+      }
+      nav a.on,
+      nav a:hover {
+        color: var(--ink);
+        border-color: var(--acc);
+      }
+      nav b {
+        display: none;
+      }
+      .links {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
-      }
-      .skill-pill {
-        padding: 7px 18px;
-        border-radius: 20px;
-        font-size: 13px;
-        border: 1px solid var(--border);
-        background: var(--pill-bg);
-        color: var(--text);
-        transition:
-          border-color 0.2s,
-          transform 0.15s;
-        cursor: default;
-      }
-      .skill-pill:hover {
-        border-color: var(--accent2);
-        transform: translateY(-2px);
-      }
-
-      /* PROJECTS */
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 16px;
-      }
-      .project-card {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 1.4rem;
-        transition:
-          border-color 0.2s,
-          transform 0.2s;
-        cursor: default;
-      }
-      .project-card:hover {
-        border-color: var(--border2);
-        transform: translateY(-3px);
-      }
-      .proj-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        background: var(--tag-bg);
-        border: 1px solid var(--border);
-        display: flex;
+        gap: 14px;
         align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        margin-bottom: 1rem;
+        margin-top: 14px;
       }
-      .proj-title {
-        font-family: "Syne", sans-serif;
-        font-size: 15px;
-        font-weight: 600;
-        margin-bottom: 8px;
-        color: var(--text);
+      main {
+        padding: 72px 0;
       }
-      .proj-desc {
-        font-size: 13px;
-        color: var(--text2);
-        line-height: 1.65;
-        margin-bottom: 1rem;
+      section {
+        margin-bottom: 96px;
       }
-      .proj-tags {
+      .n {
+        display: none;
+      }
+      article,
+      .box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 26px;
+        margin-bottom: 16px;
+        transition: border-color 0.25s;
+      }
+      article:hover,
+      .box:hover {
+        border-color: var(--acc);
+      }
+      article article {
+        border: 0;
+        padding: 0;
+        background: none;
+      }
+      .tags {
         display: flex;
         flex-wrap: wrap;
         gap: 6px;
+        margin: 14px 0;
       }
-      .proj-tag {
-        font-size: 11px;
-        padding: 3px 10px;
-        border-radius: 20px;
-        background: var(--tag-bg);
-        color: var(--tag-text);
-        border: 1px solid var(--border);
-        font-weight: 500;
+      .tags span {
+        font-size: 12.5px;
+        color: var(--mute);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 1px 9px;
       }
-
-      /* CONTACT */
-      .contact-grid {
+      ul {
+        padding-left: 18px;
+      }
+      .grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
       }
-      @media (max-width: 640px) {
-        .contact-grid {
-          grid-template-columns: 1fr;
-        }
+      .grid .box {
+        margin: 0;
       }
-      .social-links {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-top: 0.5rem;
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+        gap: 16px;
+        margin: 16px 0;
       }
-      .social-btn {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 11px 16px;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-        background: var(--card-bg);
-        color: var(--text2);
+      .stats b {
+        display: block;
+        font-size: 1.6rem;
+      }
+      .stats span {
+        color: var(--mute);
         font-size: 13px;
-        text-decoration: none;
-        transition:
-          border-color 0.2s,
-          color 0.2s,
-          transform 0.15s;
       }
-      .social-btn:hover {
-        border-color: var(--border2);
-        color: var(--text);
-        transform: translateX(4px);
+      .scroll {
+        overflow-x: auto;
       }
-      .social-icon {
-        font-size: 16px;
-        width: 20px;
-        text-align: center;
+      #map {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(7, 10px);
+        grid-auto-columns: 10px;
+        gap: 3px;
       }
-
-      /* FORM */
-      .contact-form {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+      #map i {
+        background: var(--c0);
+        border-radius: 2px;
       }
-      .contact-form input,
-      .contact-form textarea {
-        width: 100%;
-        padding: 11px 14px;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-        background: var(--input-bg);
-        color: var(--text);
+      #map i.on {
+        background: var(--acc);
+      }
+      button,
+      .btn {
+        font: inherit;
         font-size: 14px;
-        font-family: "DM Sans", sans-serif;
-        resize: none;
-        transition: border-color 0.2s;
-        outline: none;
+        color: var(--ink);
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 7px 14px;
+        cursor: pointer;
+        text-decoration: none;
       }
-      .contact-form input:focus,
-      .contact-form textarea:focus {
-        border-color: var(--accent2);
+      .btn.p,
+      button.p {
+        background: var(--acc);
+        border-color: var(--acc);
+        color: var(--bg);
+        font-weight: 600;
       }
-      .contact-form input::placeholder,
-      .contact-form textarea::placeholder {
-        color: var(--text3);
+      input,
+      textarea {
+        width: 100%;
+        font: inherit;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 10px;
+        margin-bottom: 10px;
       }
-      .contact-form textarea {
-        height: 120px;
+      #bar {
+        display: none;
       }
-
-      /* FOOTER */
-      footer {
-        border-top: 1px solid var(--border);
-        padding: 1.5rem 2.5rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 12px;
-        color: var(--text3);
+      #t {
+        align-self: flex-start;
+        margin-top: auto;
       }
-
-      /* MOBILE */
-      @media (max-width: 600px) {
-        nav {
-          padding: 0 1.2rem;
-        }
-        .nav-links {
-          display: none;
-        }
-        .hero {
-          padding: 4rem 1.2rem 3rem;
-        }
-        .section {
-          padding: 3rem 1.2rem;
-        }
-        footer {
-          padding: 1.2rem;
-          flex-direction: column;
-          gap: 6px;
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
         }
       }
-
-      /* SCROLL REVEAL */
-      .reveal {
+      .hide {
         opacity: 0;
-        transform: translateY(20px);
-        transition:
-          opacity 0.6s ease,
-          transform 0.6s ease;
       }
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
+      .show,
+      header {
+        animation: up 0.6s ease backwards;
+      }
+      @media (max-width: 860px) {
+        .w {
+          display: block;
+          padding: 0 20px;
+        }
+        aside {
+          position: static;
+          height: auto;
+          padding-top: 48px;
+        }
+        nav {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+        main {
+          padding-top: 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
       }
     </style>
   </head>
   <body>
-    <nav>
-      <div class="nav-logo">Mohd<span>.</span>Ainul</div>
-      <div class="nav-right">
-        <div class="nav-links">
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <button
-          class="toggle-btn"
-          onclick="toggleTheme()"
-          title="Toggle theme"
-          aria-label="Toggle dark/light mode"
-        >
-          <div class="toggle-thumb" id="toggle-thumb">
-            <span id="toggle-icon">🌙</span>
+    <div id="bar"></div>
+    <div class="w">
+      <aside>
+        <header>
+          <div class="role">
+            Full Stack Developer<br />React · Node.js · Express · MongoDB
           </div>
-        </button>
-      </div>
-    </nav>
-
-    <!-- HERO -->
-    <section class="hero" id="about">
-      <div class="hero-tag">
-        <span class="dot"></span>
-        Available for work
-      </div>
-      <h1>
-        Hi, I'm Mohd Ainul<br />
-        <span class="dim">Full Stack Developer</span>
-      </h1>
-      <p>
-        I build modern, scalable web applications using the MERN stack.
-        Passionate about clean code, real-time systems, and AI-powered tools.
-      </p>
-      <div class="btn-row">
-        <a href="mailto:mohdainul01@gmail.com" class="btn-primary"
-          >Get in touch</a
-        >
-        <a
-          href="https://github.com/MohdAinul"
-          target="_blank"
-          class="btn-outline"
-          >View GitHub</a
-        >
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section reveal" id="skills">
-      <div class="section-header">
-        <span class="section-num">01</span>
-        <span class="section-title">Skills & Technologies</span>
-      </div>
-      <div class="skills-grid">
-        <span class="skill-pill">MongoDB</span>
-        <span class="skill-pill">Express.js</span>
-        <span class="skill-pill">React.js</span>
-        <span class="skill-pill">Node.js</span>
-        <span class="skill-pill">JavaScript</span>
-        <span class="skill-pill">Tailwind CSS</span>
-        <span class="skill-pill">Socket.io</span>
-        <span class="skill-pill">REST APIs</span>
-        <span class="skill-pill">Git & GitHub</span>
-        <span class="skill-pill">AI Integration</span>
-        <span class="skill-pill">JWT Auth</span>
-        <span class="skill-pill">Vite</span>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section reveal" id="projects">
-      <div class="section-header">
-        <span class="section-num">02</span>
-        <span class="section-title">Projects</span>
-      </div>
-      <div class="projects-grid">
-
-  <!-- Chat App -->
-  <div class="project-card">
-    <div class="proj-icon">💬</div>
-
-    <div class="proj-title">Real Time Chat App</div>
-
-    <div class="proj-desc">
-      Full-featured chat application with real-time messaging, online status,
-      JWT authentication, and instant communication using Socket.IO.
-    </div>
-
-    <div class="proj-tags">
-      <span class="proj-tag">React</span>
-      <span class="proj-tag">Node.js</span>
-      <span class="proj-tag">Socket.IO</span>
-      <span class="proj-tag">MongoDB</span>
-    </div>
-    <div style="margin-top:16px;">
-  <a
-    href="https://github.com/MohdAinul/real-time-chat-app"
-    target="_blank"
-    style="color:var(--accent2);text-decoration:none;font-size:13px;font-weight:600;"
-  >
-    View on GitHub →
-  </a>
-</div>
-  </div>
-
-  <!-- AI Resume Builder -->
-  <div class="project-card">
-    <div class="proj-icon">🤖</div>
-
-    <div class="proj-title">AI Resume Builder</div>
-
-    <div class="proj-desc">
-      AI-powered resume builder featuring Gemini AI, live preview,
-      drag-and-drop editing, authentication, and PDF export.
-    </div>
-
-    <div class="proj-tags">
-      <span class="proj-tag">React</span>
-      <span class="proj-tag">Gemini AI</span>
-      <span class="proj-tag">Express</span>
-      <span class="proj-tag">MongoDB</span>
-    </div>
-    <div style="margin-top:16px;">
-  <a
-    href="https://github.com/MohdAinul/AI-ResumeBuilder"
-    target="_blank"
-    style="color:var(--accent2);text-decoration:none;font-size:13px;font-weight:600;"
-  >
-    View on GitHub →
-  </a>
-</div>
-  </div>
-
-  <!-- StockPe -->
-  <div class="project-card">
-    <div class="proj-icon">📈</div>
-
-    <div class="proj-title">StockPe</div>
-
-    <div class="proj-desc">
-      Full-stack stock market news platform aggregating news from 10+ trusted
-      financial RSS sources with search, filtering, bookmarking, and live
-      market updates.
-    </div>
-
-    <div class="proj-tags">
-      <span class="proj-tag">React</span>
-      <span class="proj-tag">Express</span>
-      <span class="proj-tag">Tailwind</span>
-      <span class="proj-tag">RSS Parser</span>
-    </div>
-    <div style="margin-top:16px;">
-  <a
-    href="https://github.com/MohdAinul/StockNewsApp"
-    target="_blank"
-    style="color:var(--accent2);text-decoration:none;font-size:13px;font-weight:600;"
-  >
-    View on GitHub →
-  </a>
-</div>
-  </div>
-
-</div>
-        </div>
-      </div>
-    </section>
-    <!-- CONTACT -->
-    <section class="section reveal" id="contact">
-      <div class="section-header">
-        <span class="section-num">03</span>
-        <span class="section-title">Get in Touch</span>
-      </div>
-      <div class="contact-grid">
-        <div>
-          <p
-            style="
-              font-size: 15px;
-              color: var(--text2);
-              margin-bottom: 1.4rem;
-              line-height: 1.7;
-            "
-          >
-            Have a project in mind or just want to connect? Feel free to reach
-            out through any of these platforms.
+          <h1>Mohd Ainul</h1>
+          <p>
+            Full stack developer working with the MERN stack and Generative AI.
+            I build web apps and deploy them end to end. Computer Science
+            graduate from MJPRU, 2026.
           </p>
-          <div class="social-links">
-            <a
-              href="https://github.com/MohdAinul"
-              target="_blank"
-              class="social-btn"
-            >
-              <span class="social-icon"></span> GitHub — MohdAinul
-            </a>
-            <a
-              href="https://www.linkedin.com/in/mohd-ainul-27492b27a/"
-              target="_blank"
-              class="social-btn"
-            >
-              <span class="social-icon"></span> LinkedIn — Mohd Ainul
-            </a>
-            <a
-              href="https://medium.com/@mohdainul01"
-              target="_blank"
-              class="social-btn"
-            >
-              <span class="social-icon"></span> Medium — @mohdainul01
-            </a>
-            <a href="mailto:mohdainul01@gmail.com" class="social-btn">
-              <span class="social-icon"></span> mohdainul01@gmail.com
-            </a>
+          <div class="links">
+            <a class="btn p" href="resume.pdf" target="_blank">View resume</a
+            ><a href="https://github.com/MohdAinul">GitHub</a
+            ><a href="https://www.linkedin.com/in/mohd-ainul-27492b27a/"
+              >LinkedIn</a
+            ><a href="https://leetcode.com/u/Mohd_Ainul/">LeetCode</a>
           </div>
-        </div>
-        <div>
-          <form
-            action="https://formspree.io/f/meevjgaw"
-            method="POST"
-            class="contact-form"
-          >
-            <input type="text" name="name" placeholder="Your name" required />
-            <input
-              type="email"
-              name="email"
-              placeholder="Your email"
-              required
-            />
-            <textarea name="message" placeholder="Your message..."></textarea>
-            <button
-              type="submit"
-              class="btn-primary"
-              style="align-self: flex-start"
+        </header>
+        <nav>
+          <b>Mohd Ainul</b><a href="#leetcode">LeetCode</a
+          ><a href="#experience">Experience</a><a href="#projects">Projects</a
+          ><a href="#skills">Skills</a><a href="#education">Education</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <button id="t" type="button">Change theme</button>
+      </aside>
+      <main>
+        <section id="leetcode">
+          <div class="head">
+            <span class="n">01</span>
+            <h2>Problem solving</h2>
+          </div>
+          <div class="box">
+            <h3>300+ problems solved</h3>
+            <p class="m" id="stat">@Mohd_Ainul</p>
+            <div class="stats" id="stats"></div>
+            <div class="scroll"><div id="map"></div></div>
+            <div class="links">
+              <a class="btn" href="https://leetcode.com/u/Mohd_Ainul/"
+                >View profile</a
+              >
+            </div>
+          </div>
+        </section>
+        <section id="experience">
+          <div class="head">
+            <span class="n">02</span>
+            <h2>Experience</h2>
+          </div>
+          <article>
+            <h3>Data Science and Machine Learning Intern</h3>
+            <p class="m">Ybi Foundation, remote, Feb to Apr 2026</p>
+            <p>
+              Prepared structured datasets, then trained and evaluated models
+              with NumPy, Pandas and Scikit-learn.
+            </p>
+            <div class="tags">
+              <span>Python</span><span>NumPy</span><span>Pandas</span
+              ><span>Scikit-learn</span>
+            </div>
+            <a
+              href="https://drive.google.com/file/d/1vCn4GxOwCTCkkM16EloyvSl3b2xmZF3Y/view"
+              >Internship certificate</a
             >
-              Send message
-            </button>
+          </article>
+        </section>
+        <section id="projects">
+          <div class="head">
+            <span class="n">03</span>
+            <h2>Projects</h2>
+          </div>
+          <article>
+            <h3>SkillSync AI</h3>
+            <div class="tags">
+              <span>React</span><span>Node.js</span><span>Express</span
+              ><span>MongoDB</span><span>Gemini API</span
+              ><span>Tailwind CSS</span>
+            </div>
+            <ul>
+              <li>
+                Career platform for ATS resume scoring, job-role matching,
+                resume building and interview preparation.
+              </li>
+              <li>
+                Sends PDFs to Gemini as Base64 with structured JSON prompts and
+                model fallback, so the server does no file parsing.
+              </li>
+              <li>
+                JWT authentication, bcrypt password hashing and protected
+                routes.
+              </li>
+            </ul>
+            <div class="links">
+              <a href="https://saas-tan-six-44.vercel.app/">Live demo</a
+              ><a href="https://github.com/MohdAinul/saas">Source code</a>
+            </div>
+          </article>
+          <article>
+            <h3>StockPe</h3>
+            <div class="tags">
+              <span>React</span><span>Node.js</span><span>Express</span
+              ><span>Tailwind CSS</span><span>RSS Parser</span>
+            </div>
+            <ul>
+              <li>
+                Brings stock market news from 10+ financial RSS sources into one
+                place.
+              </li>
+              <li>
+                Search, source filters, bookmarks, pagination, dark mode and a
+                live market ticker.
+              </li>
+            </ul>
+            <div class="links">
+              <a href="https://stock-news-app-five.vercel.app/">Live demo</a
+              ><a href="https://github.com/MohdAinul/StockNewsApp"
+                >Source code</a
+              >
+            </div>
+          </article>
+          <article>
+            <h3>Real Time Chat App</h3>
+            <div class="tags">
+              <span>React</span><span>Node.js</span><span>Socket.IO</span
+              ><span>MongoDB</span>
+            </div>
+            <p>Instant messaging with online status and JWT authentication.</p>
+            <div class="links">
+              <a
+                href="https://chat-d6c892xos-mohd-ainuls-projects.vercel.app/login"
+                >Live demo</a
+              ><a href="https://github.com/MohdAinul/real-time-chat-app"
+                >Source code</a
+              >
+            </div>
+          </article>
+        </section>
+        <section id="skills">
+          <div class="head">
+            <span class="n">04</span>
+            <h2>Technical skills</h2>
+          </div>
+          <div class="grid">
+            <div class="box">
+              <h3>Languages</h3>
+              <div class="tags">
+                <span>JavaScript</span><span>Python</span><span>C++</span
+                ><span>Java</span><span>SQL</span><span>HTML</span
+                ><span>CSS</span>
+              </div>
+            </div>
+            <div class="box">
+              <h3>Frameworks</h3>
+              <div class="tags">
+                <span>React</span><span>Node.js</span><span>Express</span
+                ><span>FastAPI</span><span>Tailwind CSS</span>
+              </div>
+            </div>
+            <div class="box">
+              <h3>AI</h3>
+              <div class="tags">
+                <span>Gemini API</span><span>prompt engineering</span
+                ><span>Scikit-learn</span><span>Pandas</span>
+              </div>
+            </div>
+            <div class="box">
+              <h3>Data and deployment</h3>
+              <div class="tags">
+                <span>MongoDB</span><span>MySQL</span><span>Vercel</span
+                ><span>Render</span><span>Cloudinary</span>
+              </div>
+            </div>
+            <div class="box">
+              <h3>Tools</h3>
+              <div class="tags">
+                <span>Git</span><span>GitHub</span><span>Postman</span
+                ><span>REST APIs</span><span>JWT</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="education">
+          <div class="head">
+            <span class="n">05</span>
+            <h2>Education</h2>
+          </div>
+          <article>
+            <h3>B.Tech in Computer Science</h3>
+            <p class="m">
+              Mahatma Jyotiba Phule Rohilkhand University, 2022 to 2026. CGPA
+              7.76
+            </p>
+            <ul>
+              <li>Solved 300+ problems on LeetCode.</li>
+              <li>
+                Built SkillSync AI during Build with Codex by GeeksforGeeks and
+                OpenAI (<a
+                  href="https://drive.google.com/file/d/1rt2D8XXJMPKYalIO6Yh8F0ZyMv4bgDq7/view"
+                  >certificate</a
+                >).
+              </li>
+            </ul>
+          </article>
+        </section>
+        <section id="contact">
+          <div class="head">
+            <span class="n">06</span>
+            <h2>Contact</h2>
+          </div>
+          <p>
+            I’m looking for full stack developer roles. Email is the quickest
+            way to reach me.
+          </p>
+          <div class="links">
+            <a href="mailto:mohdainul01@gmail.com">mohdainul01@gmail.com</a
+            ><button id="c" type="button">Copy email</button
+            ><a href="https://medium.com/@mohdainul01">Medium</a>
+          </div>
+          <form class="box" id="f">
+            <input
+              id="nm"
+              placeholder="Your name"
+              aria-label="Your name"
+              required
+            /><textarea
+              id="msg"
+              rows="5"
+              placeholder="Message"
+              aria-label="Message"
+              required
+            ></textarea
+            ><button class="p">Open in email app</button>
           </form>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <span>© 2025 Mohd Ainul</span>
-      <span>Full Stack Developer — MERN Stack</span>
-    </footer>
-
+        </section>
+      </main>
+    </div>
     <script>
-      function toggleTheme() {
-        const html = document.documentElement;
-        const icon = document.getElementById("toggle-icon");
-        if (html.getAttribute("data-theme") === "dark") {
-          html.setAttribute("data-theme", "light");
-          icon.textContent = "☀️";
-        } else {
-          html.setAttribute("data-theme", "dark");
-          icon.textContent = "🌙";
-        }
-      }
+      const r = document.documentElement;
+      try {
+        const s = localStorage.getItem("theme");
+        if (s) r.dataset.theme = s;
+      } catch (e) {}
+      document.getElementById("t").onclick = () => {
+        const d = r.dataset.theme !== "light";
+        r.dataset.theme = d ? "light" : "dark";
+        try {
+          localStorage.setItem("theme", r.dataset.theme);
+        } catch (e) {}
+      };
+      document.getElementById("c").onclick = (e) => {
+        navigator.clipboard.writeText("mohdainul01@gmail.com").then(
+          () => (e.target.textContent = "Email copied"),
+          () => (e.target.textContent = "Copy failed"),
+        );
+      };
+      document.getElementById("f").onsubmit = (e) => {
+        e.preventDefault();
+        location.href =
+          "mailto:mohdainul01@gmail.com?subject=" +
+          encodeURIComponent("Portfolio message from " + nm.value) +
+          "&body=" +
+          encodeURIComponent(msg.value);
+      };
+      fetch("/api/leetcode")
+        .then((r) => r.json())
+        .then((d) => {
+          const days = JSON.parse(d.calendar),
+            now = Math.floor(Date.now() / 86400000);
+          let active = 0;
+          for (let x = now - 364; x <= now; x++) {
+            const c = days[x * 86400] || 0,
+              i = document.createElement("i");
+            if (c) {
+              i.className = "on";
+              i.style.opacity = Math.min(1, 0.4 + c * 0.2);
+              active++;
+            }
+            i.title = new Date(x * 86400000).toDateString() + ": " + c;
+            map.append(i);
+          }
+          let run = 0,
+            best = 0,
+            prev = 0;
+          Object.keys(days)
+            .map(Number)
+            .sort((a, b) => a - b)
+            .forEach((k) => {
+              run = k - prev === 86400 ? run + 1 : 1;
+              prev = k;
+              best = Math.max(best, run);
+            });
+          stats.innerHTML = [
+            ["Easy", d.easy],
+            ["Medium", d.medium],
+            ["Hard", d.hard],
+            ["Best streak", best],
+          ]
+            .map(
+              ([k, v]) =>
+                "<div><b>" + Number(v) + "</b><span>" + k + "</span></div>",
+            )
+            .join("");
+          stat.textContent =
+            "@Mohd_Ainul, " +
+            d.solved +
+            " solved, " +
+            active +
+            " active days in the past year";
+        })
+        .catch(() => {});
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) e.target.classList.add("visible");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!still && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.replace("hide", "show");
+                io.unobserve(e.target);
+              }
+            }),
+          { rootMargin: "0px 0px -40px" },
+        );
+        document
+          .querySelectorAll(
+            ".head,section>article,section>.box,section article article,.grid .box,section>form",
+          )
+          .forEach((el) => {
+            el.classList.add("hide");
+            el.addEventListener("animationend", () =>
+              el.classList.remove("show"),
+            );
+            io.observe(el);
           });
-        },
-        { threshold: 0.1 },
+      }
+      document.querySelectorAll("article,.box").forEach(
+        (c) =>
+          (c.onpointermove = (e) => {
+            const b = c.getBoundingClientRect();
+            c.style.setProperty("--x", e.clientX - b.left + "px");
+            c.style.setProperty("--y", e.clientY - b.top + "px");
+          }),
       );
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => observer.observe(el));
+      const links = [...document.querySelectorAll("nav a")],
+        secs = [...document.querySelectorAll("section")];
+      addEventListener(
+        "scroll",
+        () => {
+          bar.style.transform =
+            "scaleX(" +
+            scrollY /
+              (document.documentElement.scrollHeight - innerHeight || 1) +
+            ")";
+          const cur = secs
+            .filter((x) => x.getBoundingClientRect().top < innerHeight / 2)
+            .pop();
+          links.forEach((a) =>
+            a.classList.toggle("on", !!cur && a.hash === "#" + cur.id),
+          );
+        },
+        { passive: true },
+      );
     </script>
   </body>
 </html>
